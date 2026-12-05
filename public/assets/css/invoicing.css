@@ -678,6 +678,14 @@ body.inv-app {
   padding: 0.35rem 0.55rem;
 }
 .markdown-body th { background: var(--inv-bg-input); }
+.markdown-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.75rem 0;
+  border: 1px solid var(--inv-border);
+  border-radius: 6px;
+}
 
 /* Toast host */
 #inv-toast-host {

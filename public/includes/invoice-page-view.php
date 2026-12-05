@@ -37,7 +37,7 @@ function dsc_invoice_render_page(array $view): void {
     $includedHours = (int) ($view['included_hours_per_month'] ?? 0);
     $rateCents = (int) ($view['hourly_rate_cents'] ?? 0);
 
-    $cssHref = dsc_invoicing_href('assets/css/invoice-public.css') . '?v=3';
+    $cssHref = dsc_invoicing_href('assets/css/invoice-public.css') . '?v=4';
     $logoHref = dsc_invoicing_href('assets/images/dsc-logo-white.svg');
     $pageTitle = $company !== '' ? $company . ' — Invoice' : 'Invoice';
     if ($isDraft) {

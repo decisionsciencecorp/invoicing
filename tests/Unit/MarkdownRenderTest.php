@@ -35,6 +35,14 @@ final class MarkdownRenderTest extends TestCase
         $this->assertStringContainsString('href="https://example.com/path"', $html);
     }
 
+    public function testRendersMarkdownImages(): void
+    {
+        $html = dsc_markdown_to_html('![Dashboard](https://example.com/shot.png)');
+        $this->assertStringContainsString('<img', $html);
+        $this->assertStringContainsString('src="https://example.com/shot.png"', $html);
+        $this->assertStringContainsString('alt="Dashboard"', $html);
+    }
+
     public function testNormalizesPoisonedLiteralNewlines(): void
     {
         $poisoned = '# Title\\n\\n| A | B |\\n|---|---|\\n| 1 | 2 |';

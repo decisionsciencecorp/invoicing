@@ -29,6 +29,18 @@ When you publish a monthly invoice, attach the **Tasks accounting document** (ma
 2. Preview totals, then **Publish to Square + client page**
 3. Share the **client page** link (canonical); it lists retainer/overage amounts, due dates, Square pay buttons, and the accounting markdown breakdown
 
+## Inline images (client `invoice.php` link)
+
+The emailed canonical page renders Tasks accounting markdown (including `![alt](https://…)`). CSP allows **`https:`** and **`data:`** images on that page.
+
+| Source | Works for clients? |
+|--------|--------------------|
+| Public HTTPS URL (CDN, `tmp.sanctumos.org`, marketing static, invoicing `public/assets/…`) | Yes |
+| `data:image/png;base64,…` in the markdown snapshot | Yes |
+| Tasks `get-asset.php?id=…` | **No** — auth-walled; clients cannot load it |
+
+Put deliverable screenshots in the time-log / accounting doc as markdown images with a **public** URL (or base64) before publish so the snapshot carries them.
+
 ### Legacy invoices
 
 Rows published before P4 may only have Square URLs. Use **Backfill PSF time logs onto prior invoices** on the invoices list (or run `php tools/backfill-psf-invoice-docs.php` on the server) to:
